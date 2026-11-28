@@ -1,1 +1,114 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Header</title>
+    <link rel="stylesheet" href="../shared/base.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <!-- Moitié gauche : logo + horloge -->
+      <div class="header__left">
+        <a class="logo" href="#" aria-label="Aspen Search - accueil" id="logo">
+          <!-- "perspective" donne de la profondeur ; l'élément .logo__spin tourne en 3D (JavaScript) -->
+          <span class="logo__perspective">
+            <span class="logo__spin" id="logo-spin">
+              <svg viewBox="0 0 39 40" fill="currentColor">
+                <path
+                  d="M39 38.094v.074q0 .92-.035 1.832l-3.493-2.995-4.565-3.913-1.828-1.567-.673-.578-2.972-2.547-1.728-1.482a5.8 5.8 0 0 0-3.264-1.383 10.8 10.8 0 0 0-4.006.407q-.897.268-1.718.682a10.35 10.35 0 0 0 1.14-4.738c0-1.704-.41-3.315-1.14-4.737a10.6 10.6 0 0 0 4.782 1.13c1.72 0 3.347-.407 4.783-1.13a10.35 10.35 0 0 0-1.141 4.737v.031a5.71 5.71 0 0 0 2.017 4.31l5.752 4.932a46.8 46.8 0 0 0-3.716-17.522A47.3 47.3 0 0 0 19.5 1.269a47.3 47.3 0 0 0-8.077 13.294A46.9 46.9 0 0 0 8.081 31.99v.006q0 .548.012 1.093l-4.565 3.913-3.493 2.995a47.4 47.4 0 0 1 .474-8.764 46.8 46.8 0 0 1 7.586-19.452q.54-.798 1.11-1.57A47.9 47.9 0 0 1 19.476 0h.047q.332.241.66.49a47.9 47.9 0 0 1 10.72 11.292 46.84 46.84 0 0 1 7.785 20.951q.304 2.639.311 5.358z"
+                />
+              </svg>
+            </span>
+          </span>
+        </a>
+
+        <!-- L'horloge : deux lignes (New York puis Los Angeles) qui défilent toutes les 5 secondes -->
+        <span class="clock" title="Heure à New York / Los Angeles">
+          <span class="clock__track" id="clock-track">
+            <span class="clock__line"
+              ><span id="time-nyc">00:00 AM</span> NYC</span
+            >
+            <span class="clock__line"
+              ><span id="time-la">00:00 AM</span> LA</span
+            >
+          </span>
+        </span>
+      </div>
+
+      <!-- Moitié droite : liens, bouton de thème, bouton Contact -->
+      <div class="header__right">
+        <!-- Chaque lien est dans un masque (.nav__mask) : au chargement il monte depuis le bas -->
+        <nav class="nav" aria-label="Navigation principale">
+          <span class="nav__mask"
+            ><span class="nav__item">
+              <a class="nav__link" href="#about"
+                ><span class="nav__fill" aria-hidden="true"></span
+                ><span class="nav__text">About</span></a
+              >
+            </span></span
+          >
+          <span class="nav__mask"
+            ><span class="nav__item">
+              <a class="nav__link" href="#clients"
+                ><span class="nav__fill" aria-hidden="true"></span
+                ><span class="nav__text">Clients</span></a
+              >
+            </span></span
+          >
+          <span class="nav__mask"
+            ><span class="nav__item">
+              <a class="nav__link" href="#testimonials"
+                ><span class="nav__fill" aria-hidden="true"></span
+                ><span class="nav__text">Testimonials</span></a
+              >
+            </span></span
+          >
+          <span class="nav__mask"
+            ><span class="nav__item">
+              <a class="nav__link" href="#team"
+                ><span class="nav__fill" aria-hidden="true"></span
+                ><span class="nav__text">Team</span></a
+              >
+            </span></span
+          >
+        </nav>
+
+        <!-- Bouton qui change le thème clair / sombre -->
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Changer de thème"
+        >
+          <svg viewBox="0 0 24 12" width="24" height="12" aria-hidden="true">
+            <circle cx="6.5" cy="6" r="5.5" fill="none" stroke="currentColor" />
+            <circle cx="17.5" cy="6" r="5.5" fill="currentColor" />
+          </svg>
+        </button>
+
+        <!-- Bouton Contact : utilise la classe .fill-button (définie dans shared/base.css) -->
+        <a class="fill-button contact" href="#contact">
+          <span>Contact</span>
+          <svg
+            viewBox="0 0 15.953 15.953"
+            width="16"
+            height="16"
+            aria-hidden="true"
+          >
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              d="M.75 7.976h14.143M7.82.906l7.072 7.07-7.072 7.071"
+            />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <script src="script.js"></script>
+  </body>
+</html>
 
