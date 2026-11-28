@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nav-bar (boutons)</title>
+    <link rel="stylesheet" href="../shared/base.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="demo">
+      <!-- Nav-bar n°1 : 3 boutons larges -->
+      <div class="navbar navbar--large" role="tablist" aria-label="Exemple 1">
+        <span class="navbar__pill"></span>
+        <!-- la "pilule" claire qui glisse sous le bouton actif -->
+        <button
+          class="navbar__button is-active"
+          role="tab"
+          aria-selected="true"
+        >
+          One
+        </button>
+        <button class="navbar__button" role="tab" aria-selected="false">
+          Two
+        </button>
+        <button class="navbar__button" role="tab" aria-selected="false">
+          Three
+        </button>
+      </div>
+
+      <!-- Nav-bar n°2 : 5 petits boutons -->
+      <div class="navbar navbar--small" role="tablist" aria-label="Exemple 2">
+        <span class="navbar__pill"></span>
+        <button class="navbar__button" role="tab" aria-selected="false">
+          XS
+        </button>
+        <button class="navbar__button" role="tab" aria-selected="false">
+          S
+        </button>
+        <button class="navbar__button" role="tab" aria-selected="false">
+          M
+        </button>
+        <button
+          class="navbar__button is-active"
+          role="tab"
+          aria-selected="true"
+        >
+          L
+        </button>
+        <button class="navbar__button" role="tab" aria-selected="false">
+          XL
+        </button>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
