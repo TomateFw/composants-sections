@@ -1,6 +1,9 @@
-/* ==========================================================================
-   Header : une barre de 60px de haut, coupée en deux moitiés (gauche / droite)
-   ========================================================================== */
+:root {
+  --bg: #ffffff;
+  --fg: #232323;
+  --mint: #a1ffcb;
+  --header-height: 60px;
+}
 
 .header {
   position: sticky; /* reste collé en haut quand on défile */
@@ -145,7 +148,6 @@
   padding: 0 1.25rem;
 }
 
-/* --- Transition "balayage" quand on change de thème (View Transitions API) --- */
 @keyframes sweep-ltr {
   from {
     clip-path: inset(0 100% 0 0);
