@@ -1,0 +1,67 @@
+.spinning-logo {
+  --grey: #d9d9d9;
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 1000px;
+  color: var(--grey);
+  pointer-events: none;
+}
+.spinning-logo svg {
+  width: min(72vw, 44rem);
+  animation: spin 10s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotateY(-360deg);
+  }
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: #000;
+  clip-path: inset(0 0 0 0); /* "fenêtre" visible : tout l'écran */
+  transition: clip-path 1.2s cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+.loader.is-leaving {
+  clip-path: inset(0 100% 0 0);
+}
+
+.loader__logo-wrap {
+  animation: logo-in 0.8s cubic-bezier(0.87, 0, 0.13, 1) both;
+}
+@keyframes logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.loader__logo {
+  display: block;
+  width: min(72vw, 44rem);
+  color: var(--grey);
+  transform: scale(0.3);
+  transition: transform 1.2s cubic-bezier(0.87, 0, 0.13, 1);
+}
+.loader.is-leaving .loader__logo {
+  transform: scale(1);
+}
+
+.page {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  gap: 1.5rem;
+  text-align: center;
+}
