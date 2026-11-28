@@ -1,0 +1,10 @@
+
+body {
+  overflow: hidden;           /* pas de barre de défilement */
+}
+
+.dither {
+  position: fixed;
+  inset: 0;                   /* occupe tout l'écran */
+  background: #e0e0e0;        /* couleur affichée avant que le dessin démarre */
+}
