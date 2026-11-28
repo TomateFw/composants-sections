@@ -1,0 +1,71 @@
+:root {
+  --base-100: #faf2e1;
+  --base-200: #e6dfcf;
+  --base-300: #ffae00;
+  --base-400: #171717;
+  --base-500: #0f0f0f;
+}
+.preloader {
+  z-index: 10000000;
+  pointer-events: auto;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  position: fixed;
+  inset: 0;
+}
+
+.preloader-blocks {
+  z-index: 0;
+  grid-template-columns: repeat(
+    var(--preloader-columns, 12),
+    var(--preloader-block-size, 80px)
+  );
+  grid-auto-rows: var(--preloader-block-size, 80px);
+  pointer-events: none;
+  width: max-content;
+  height: max-content;
+  display: grid;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.preloader-cell {
+  aspect-ratio: 1;
+  background-color: var(--base-500);
+}
+
+.preloader-inner {
+  z-index: 1;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  display: flex;
+  position: relative;
+}
+
+.preloader-svg {
+  visibility: hidden;
+  width: 100%;
+  height: auto;
+  min-height: 50vh;
+  overflow: visible;
+}
+
+.preloader-path-base,
+.preloader-path-fill {
+  stroke-linecap: butt;
+}
+
+.preloader-path-base {
+  stroke: #242424;
+  stroke-width: 1.5px;
+}
+
+.preloader-path-fill {
+  stroke: var(--base-300);
+  stroke-width: 2px;
+  opacity: 0;
+}
