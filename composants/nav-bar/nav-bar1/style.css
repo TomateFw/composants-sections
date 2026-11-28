@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Header : une barre de 60px de haut, coupée en deux moitiés (gauche / droite)
+   ========================================================================== */
+
+.header {
+  position: sticky; /* reste collé en haut quand on défile */
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* deux colonnes de même largeur */
+  height: var(--header-height);
+  background: var(--bg);
+  border-bottom: 1px solid var(--fg);
+}
+
+.header__left,
+.header__right {
+  display: flex;
+  align-items: center;
+}
+.header__left {
+  border-right: 1px solid var(--fg); /* le trait vertical au milieu */
+}
+.header__right {
+  gap: 1rem;
+  padding-left: 1.25rem;
+}
+
+/* --- Logo (carré noir avec le logo blanc qui tourne) --- */
+.logo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--header-height);
+  height: var(--header-height);
+  background: var(--fg);
+  color: var(--bg);
+}
+.logo__perspective {
+  display: block;
+  perspective: 1000px; /* profondeur pour la rotation 3D */
+}
+.logo__spin {
+  display: block;
+  /* La rotation est écrite par le JavaScript (voir "Le logo qui tourne") */
+  transform-style: preserve-3d;
+}
+.logo svg {
+  display: block;
+  width: 40px;
+  height: auto;
+}
+
+/* --- Horloge : une fenêtre de 1 ligne de haut, dans laquelle deux lignes défilent --- */
+.clock {
+  display: block;
+  height: 1em;
+  margin-left: 1.25rem;
+  overflow: hidden; /* on ne voit qu'une ligne à la fois */
+  font-size: 0.8rem;
+  line-height: 1em;
+  font-variant-numeric: tabular-nums;
+}
+.clock__track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.clock__line {
+  height: 1em;
+}
+
+/* --- Liens de navigation --- */
+
+/* Le masque : cache le lien tant qu'il est "en dessous" (avant l'animation d'entrée) */
+.nav {
+  display: flex;
+  gap: 0.5rem;
+}
+.nav__mask {
+  display: inline-flex;
+  overflow: hidden;
+}
+.nav__item {
+  display: inline-flex;
+  transform: translateY(100%); /* caché en bas */
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav__item.is-in {
+  transform: none; /* il remonte à sa place */
+}
+
+/* Le lien : sa couleur s'inverse au survol, pendant que le fond (.nav__fill) entre */
+.nav__link {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  padding: 4px 6px;
+  text-decoration: none;
+  transition: color 0.6s ease-out;
+}
+.nav__link:hover {
+  color: var(--bg);
+}
+/* Le fond : placé en dehors du lien (en bas) au repos. Le JavaScript le fait entrer
+   par le côté le plus proche de la souris (voir "Les liens de navigation"). */
+.nav__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  transform: translate(0, calc(100% + 1px));
+  pointer-events: none;
+}
+.nav__text {
+  position: relative; /* pour rester au-dessus du fond */
+}
+
+/* --- Bouton de thème --- */
+.theme-toggle {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+  transition: transform 0.2s ease-out;
+}
+.theme-toggle:active {
+  transform: scale(0.94);
+}
+.theme-toggle svg {
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.theme-toggle:hover svg {
+  transform: rotate(180deg);
+}
+
+/* --- Bouton Contact : les couleurs du .fill-button --- */
+.contact {
+  --button-bg: var(--fg);
+  --button-text: var(--bg);
+  --button-fill: var(--mint);
+  --button-hover-text: #000;
+  align-self: stretch;
+  min-width: 11rem;
+  padding: 0 1.25rem;
+}
+
+/* --- Transition "balayage" quand on change de thème (View Transitions API) --- */
+@keyframes sweep-ltr {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes sweep-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+html.sweep-ltr::view-transition-old(root),
+html.sweep-rtl::view-transition-old(root) {
+  z-index: 1;
+  animation: none;
+}
+html.sweep-ltr::view-transition-new(root) {
+  z-index: 2;
+  mix-blend-mode: normal;
+  animation: sweep-ltr 1.2s cubic-bezier(0.87, 0, 0.13, 1) both;
+}
+html.sweep-rtl::view-transition-new(root) {
+  z-index: 2;
+  mix-blend-mode: normal;
+  animation: sweep-rtl 1.2s cubic-bezier(0.87, 0, 0.13, 1) both;
+}
+
+/* Sur petit écran on cache les liens pour garder la place */
+@media (max-width: 900px) {
+  .nav {
+    display: none;
+  }
+}
