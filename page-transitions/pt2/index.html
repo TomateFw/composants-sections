@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Overlap Page Transition</title>
+
+    <link rel="stylesheet" href="src/overlap-transition.css" />
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <!-- Header partagé (optionnel) -->
+    <header data-overlap-header>
+      <strong>Overlap</strong>
+      <nav>
+        <a href="#home"    data-overlap-link="home">Accueil</a>
+        <a href="#about"   data-overlap-link="about">À propos</a>
+        <a href="#contact" data-overlap-link="contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- La page : son contenu est rempli par le JS -->
+    <main data-overlap-page></main>
+
+    <!-- Les vues : une <template> par page -->
+    <template data-overlap-view="home">
+      <h1>Accueil</h1>
+      <p>La page actuelle recule pendant que la nouvelle monte par-dessus.</p>
+      <p><a href="#about" data-overlap-link="about">Aller à « À propos » →</a></p>
+      <div style="height: 120vh"></div>
+    </template>
+
+    <template data-overlap-view="about">
+      <h1>À propos</h1>
+      <p>Transition faite avec l'API native View Transition, sans librairie.</p>
+    </template>
+
+    <template data-overlap-view="contact">
+      <h1>Contact</h1>
+      <p>Le header sort avec l'ancienne page puis revient avec un petit délai.</p>
+    </template>
+
+    <script src="src/overlap-transition.js"></script>
+    <script>
+      initOverlapTransition({ startView: "home" });
+    </script>
+  </body>
+</html>
