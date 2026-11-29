@@ -1,0 +1,106 @@
+/* ==========================================================
+   Overlap Page Transition : CSS du composant
+   Ne pas modifier : personnalise via les variables ci-dessous.
+   ========================================================== */
+
+:root {
+  --overlap-duration: 1.4s;
+  --overlap-ease: cubic-bezier(0.4, 0.3, 0, 1);
+  --overlap-backdrop: #000;   /* fond visible derrière la page qui recule */
+}
+
+/* Le JS ajoute data-overlap-transition sur <html> */
+html[data-overlap-transition] {
+  height: 100%;
+  overflow: hidden;           /* le document ne scrolle pas */
+  view-transition-name: none; /* pas de fondu automatique global */
+}
+
+html[data-overlap-transition] body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--overlap-backdrop);
+}
+
+/* ---------- La page : c'est elle qui scrolle ---------- */
+[data-overlap-page] {
+  position: relative;
+  height: 100dvh;
+  overflow-y: auto;
+  background: var(--overlap-page-bg, #fff); /* doit être opaque */
+  view-transition-name: overlap-page;
+}
+
+/* ---------- Le header (optionnel) ---------- */
+[data-overlap-header] {
+  view-transition-name: overlap-header;
+}
+
+/* ---------- Réglages de base des calques ---------- */
+::view-transition-group(overlap-page),
+::view-transition-group(overlap-header) {
+  animation: none;
+}
+
+::view-transition-old(overlap-page),
+::view-transition-new(overlap-page),
+::view-transition-old(overlap-header),
+::view-transition-new(overlap-header) {
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(overlap-page)  { z-index: 1; }
+::view-transition-group(overlap-header) { z-index: 3; }
+
+::view-transition-old(overlap-page),
+::view-transition-new(overlap-page) {
+  height: 100%;
+}
+
+/* ---------- Animations de la page ---------- */
+::view-transition-old(overlap-page) {
+  z-index: 1;
+  animation: overlap-page-out var(--overlap-duration) var(--overlap-ease) both;
+}
+
+::view-transition-new(overlap-page) {
+  z-index: 2;
+  animation: overlap-page-in var(--overlap-duration) var(--overlap-ease) both;
+}
+
+@keyframes overlap-page-out {
+  to { transform: translateY(-160px) scale(0.95); opacity: 0.5; }
+}
+
+@keyframes overlap-page-in {
+  from { transform: translateY(50dvh); clip-path: inset(70% 0 0 0); }
+  to   { transform: translateY(0);     clip-path: inset(0 0 0 0); }
+}
+
+/* ---------- Animations du header ---------- */
+::view-transition-old(overlap-header) {
+  animation: overlap-header-out var(--overlap-duration) var(--overlap-ease) both;
+}
+
+::view-transition-new(overlap-header) {
+  animation:
+    overlap-header-fade 0.4s var(--overlap-ease) 0.9s both,
+    overlap-header-rise 0.8s var(--overlap-ease) 0.7s both;
+}
+
+@keyframes overlap-header-out {
+  to { transform: translateY(-160px) scale(0.95); opacity: 0; }
+}
+@keyframes overlap-header-fade { from { opacity: 0; } }
+@keyframes overlap-header-rise { from { transform: translateY(10dvh); } }
+
+/* ---------- Accessibilité : pas d'animation si l'utilisateur la refuse ---------- */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(overlap-page),
+  ::view-transition-new(overlap-page),
+  ::view-transition-old(overlap-header),
+  ::view-transition-new(overlap-header) {
+    animation: none;
+  }
+}
