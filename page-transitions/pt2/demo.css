@@ -1,0 +1,51 @@
+/* Style de la démo : ce fichier n'est PAS le composant */
+
+body {
+  font-family: system-ui, sans-serif;
+}
+
+/* Le header flotte au-dessus de la page */
+[data-overlap-header] {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.9);
+  color: #fff;
+}
+
+[data-overlap-header] nav { display: flex; gap: 8px; }
+
+[data-overlap-header] a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+}
+[data-overlap-header] a:hover,
+[data-overlap-header] a.is-active {
+  background: #fff;
+  color: #000;
+}
+
+/* Contenu de la page */
+[data-overlap-page] {
+  box-sizing: border-box;
+  padding: 120px 8vw 60px;
+  color: #111;
+}
+
+/* Une couleur par vue (via la variable du composant) */
+[data-overlap-page][data-view="home"]    { --overlap-page-bg: #f4f1ea; }
+[data-overlap-page][data-view="about"]   { --overlap-page-bg: #1f3a5f; color: #fff; }
+[data-overlap-page][data-view="contact"] { --overlap-page-bg: #e8553d; color: #fff; }
+
+h1 { font-size: clamp(2.5rem, 8vw, 6rem); margin: 0 0 24px; }
+p  { max-width: 50ch; font-size: 1.2rem; line-height: 1.6; }
+[data-overlap-page] a { color: inherit; }
