@@ -1,0 +1,286 @@
+@font-face {
+  font-family: "Aspekta";
+  src: url("fonts/AspektaVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+  overscroll-behavior: none;
+  background: #121212;
+  color: #fff;
+  font-family: "Aspekta", system-ui, sans-serif;
+}
+
+#stage {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  touch-action: none;
+}
+#sky {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#next {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+}
+
+#ui {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1919px;
+  height: 991px;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+/* ---------- Titre ---------- */
+.title {
+  position: absolute;
+  left: 229px;
+  top: 160px;
+  font-size: 58px;
+  font-weight: 450;
+  line-height: 62px;
+  letter-spacing: -1.6px;
+}
+#spark {
+  transition:
+    text-shadow 1s,
+    color 1s;
+}
+#spark.glow {
+  color: #fff6e8;
+  text-shadow:
+    0 0 8px rgba(255, 226, 180, 0.8),
+    0 0 30px rgba(255, 210, 150, 0.45);
+}
+
+.subtitle,
+#coords,
+.num,
+li {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+}
+.subtitle {
+  position: absolute;
+  left: 230px;
+  top: 305px;
+  color: #808080;
+}
+#coords {
+  position: absolute;
+  right: 49px;
+  top: 943px;
+  color: #4a4a4a;
+}
+
+/* ---------- Points ---------- */
+.node {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.node i {
+  position: absolute;
+  display: block;
+  opacity: 0;
+}
+
+.ring,
+.pulse {
+  width: 36px;
+  height: 36px;
+  left: -18px;
+  top: -18px;
+  border-radius: 50%;
+}
+.ring {
+  border: 1px dashed #fff;
+  transform: scale(2.6);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.2s;
+}
+.pulse {
+  border: 1px solid #fff;
+}
+
+.mark {
+  width: 18px;
+  height: 18px;
+  left: -9px;
+  top: -9px;
+  background:
+    linear-gradient(#fff, #fff) center / 100% 2px no-repeat,
+    linear-gradient(#fff, #fff) center / 2px 100% no-repeat;
+  transform: scale(0) rotate(-180deg);
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.2s;
+}
+
+.lead {
+  left: 20px;
+  top: 0;
+  width: 145px;
+  height: 1px;
+  background: #777;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition:
+    transform 0.3s cubic-bezier(0.7, 0, 0.2, 1),
+    opacity 0.2s;
+}
+
+.info {
+  position: absolute;
+  left: 176px;
+  top: -8px;
+  white-space: nowrap;
+}
+
+.num {
+  display: block;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateX(-12px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+.node h2 {
+  margin-top: 8px;
+  font-size: 46px;
+  font-weight: 450;
+  letter-spacing: -1.2px;
+  line-height: 1.2;
+  overflow: hidden;
+}
+.node h2 span {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 0.2s ease;
+}
+
+ul {
+  list-style: none;
+  margin-top: 22px;
+}
+li {
+  height: 25px;
+  line-height: 25px;
+  overflow: hidden;
+  color: #c4c4c4;
+}
+li span {
+  display: block;
+  opacity: 0;
+  transform: translateY(100%);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+li span::before {
+  content: "—  ";
+  color: #666;
+  white-space: pre;
+}
+
+/* ---------- Arrivée sur un point ---------- */
+.node.on i {
+  opacity: 1;
+}
+.node.on .ring {
+  transform: scale(1);
+  animation: spin 9s linear infinite;
+}
+.node.on .pulse {
+  animation: pulse 0.7s ease-out both;
+}
+.node.on .mark,
+.node.all .mark {
+  transform: none;
+}
+.node.on .lead,
+.node.all .lead {
+  transform: scaleX(1);
+  transition-delay: 0.05s;
+}
+.node.on .num,
+.node.all .num {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.15s;
+}
+
+.node.on h2 span,
+.node.all h2 span {
+  transform: none;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(0.15s + var(--i) * 10ms);
+}
+.node.on li span {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.35s,
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(0.3s + var(--i) * 60ms);
+}
+
+/* ---------- Vue globale finale ---------- */
+.node.all .mark,
+.node.all .lead {
+  opacity: 1;
+}
+.node.all h2 {
+  font-size: 28px;
+  letter-spacing: -0.6px;
+  margin-top: 10px;
+}
+.node.all ul {
+  display: none;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes pulse {
+  from {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .node .pulse {
+    display: none;
+  }
+}
