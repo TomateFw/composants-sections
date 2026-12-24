@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projets</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/lenis@1.3.25/dist/lenis.css"
+    />
+  </head>
+  <body>
+    <section class="cylinder" aria-label="Projets">
+      <div class="cylinder__stage">
+        <canvas></canvas>
+
+        <div class="works">
+          <p class="works__label">[PROJETS CHOISIS]</p>
+          <h2 class="works__title">Là où la vision<br />devient réalité.</h2>
+          <p class="works__text">
+            Une sélection de nos derniers projets : sites, marques et
+            applications conçus pour se démarquer et performer.
+          </p>
+          <a class="corners works__more" href="#">VOIR PLUS DE PROJETS</a>
+        </div>
+
+        <!-- Les projets se modifient en haut de script.js -->
+        <nav class="ruler" aria-label="Navigation des projets">
+          <div class="ruler__track"><i class="ruler__cursor"></i></div>
+          <div class="ruler__labels"></div>
+        </nav>
+
+        <aside class="cta">
+          <h2>Un projet en tête ?</h2>
+          <p>Parlez-nous de votre idée, nous vous répondons rapidement.</p>
+          <a href="mailto:contact@exemple.fr">Nous écrire</a>
+        </aside>
+
+        <footer class="footer">
+          <p class="footer__title">Travaillons<br />ensemble.</p>
+          <div class="footer__bottom">
+            <a href="mailto:contact@exemple.fr">contact@exemple.fr</a>
+            <a href="#">Instagram</a>
+            <a href="#">LinkedIn</a>
+            <span>© 2026</span>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <script src="https://unpkg.com/lenis@1.3.25/dist/lenis.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
