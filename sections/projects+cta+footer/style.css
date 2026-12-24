@@ -1,0 +1,239 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #f1f0f2;
+  color: #111;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.screen {
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+}
+.screen h1,
+.screen h2 {
+  font-size: clamp(48px, 10vw, 150px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.cylinder {
+  position: relative;
+} /* hauteur fixée par le JS */
+.cylinder__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.cylinder canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Règle graduée ---------- */
+.ruler {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  bottom: 2.5vh;
+  width: 46vw;
+}
+.ruler__track {
+  position: relative;
+  height: 13px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.18) 0 1px,
+    transparent 1px 10.6px
+  );
+}
+.ruler__cursor {
+  position: absolute;
+  left: 0;
+  top: -12px;
+  width: 1px;
+  height: 30px;
+  background: #111;
+}
+.ruler__labels {
+  position: relative;
+  height: 24px;
+  margin-top: 8px;
+}
+.ruler__labels button {
+  position: absolute;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  white-space: nowrap;
+  font:
+    12px "Space Mono",
+    ui-monospace,
+    monospace;
+  color: #333;
+}
+.ruler__labels button[aria-current="true"] {
+  color: #000;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .ruler {
+    width: 86vw;
+  }
+  .ruler__labels button:not([aria-current="true"]) {
+    visibility: hidden;
+  }
+}
+
+.corners {
+  padding: 10px 14px;
+  color: inherit;
+  text-decoration: none;
+  font:
+    12px "Space Mono",
+    ui-monospace,
+    monospace;
+  --c: linear-gradient(#111 0 0);
+  background:
+    var(--c) 0 0 / 6px 1px,
+    var(--c) 0 0 / 1px 6px,
+    var(--c) 100% 0 / 6px 1px,
+    var(--c) 100% 0 / 1px 6px,
+    var(--c) 0 100% / 6px 1px,
+    var(--c) 0 100% / 1px 6px,
+    var(--c) 100% 100% / 6px 1px,
+    var(--c) 100% 100% / 1px 6px;
+  background-repeat: no-repeat;
+}
+
+/* ---------- Écran « projets choisis » ---------- */
+.works {
+  --works-pos: 7.2vw;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: translate;
+}
+.works > * {
+  position: absolute;
+}
+.works__label {
+  left: var(--works-pos);
+  top: 33vh;
+  font:
+    12px "Space Mono",
+    ui-monospace,
+    monospace;
+  color: #999;
+}
+.works__title {
+  left: var(--works-pos);
+  top: 37.5vh;
+  font-size: min(4vw, 7.6vh);
+  font-weight: 400;
+  line-height: 0.99;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.works__text {
+  left: var(--works-pos);
+  top: 57vh;
+  width: 45ch;
+  font:
+    12px/1.65 "Space Mono",
+    ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  color: #6d6d70;
+}
+.works__more {
+  left: 14.2vw;
+  top: 69vh;
+  pointer-events: auto;
+}
+
+@media (max-width: 760px) {
+  .works__label,
+  .works__title,
+  .works__text,
+  .works__more {
+    left: 7vw;
+  }
+  .works__label {
+    top: 28vh;
+  }
+  .works__title {
+    top: 33vh;
+    font-size: 10vw;
+  }
+}
+.cta {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(900px, 92vw);
+  height: min(500px, 80svh);
+  padding: 32px;
+  background: #111;
+  color: #f1f0f2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  text-align: center;
+  visibility: hidden;
+  border-radius: 16px;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.45);
+  will-change: translate, transform;
+}
+.cta h2 {
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.cta a {
+  padding: 16px 32px;
+  border-radius: 99px;
+  background: #f1f0f2;
+  color: #111;
+  text-decoration: none;
+}
+.footer {
+  position: absolute;
+  inset: 0;
+  padding: 7vw;
+  background: #2a2118;
+  color: #f1f0f2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  visibility: hidden;
+}
+.footer__title {
+  font-size: clamp(48px, 11vw, 180px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+}
+.footer a {
+  color: inherit;
+}
