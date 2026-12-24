@@ -1,26 +1,61 @@
-Voici les trois fichiers de mon site : index.html, style.css et script.js.
+# Section Projets
 
-Quand je t'envoie un mot-clé, extrais de ces fichiers tout le code qui concerne
-cette partie, et rien d'autre.
+Section « Projets » pilotée par le scroll, inspirée d’un site d’agence. HTML, CSS et JavaScript sans framework, rendu en WebGL2, défilement fluide avec Lenis 1.3.25.
 
-MOTS-CLÉS
-cta        le bloc CTA et son animation
-footer     le footer et son arrivée
-works      l'écran « projets choisis »
-cylindre   les cartes, les shaders et le scroll
-panneau    le panneau plein écran
-regle      la règle graduée en bas
-bend       la courbure au scroll
-lenis      le scroll fluide
-reglages   toutes les constantes modifiables
+## Fichiers
 
-RÉPONSE
-Trois blocs : index.html, style.css, script.js.
-- Recopie le code exactement comme dans mes fichiers, sans le réécrire.
-- Inclus aussi les variables et fonctions partagées dont cette partie dépend,
-  et les règles responsive qui la concernent.
-- Au-dessus de chaque extrait, indique où il se trouve dans le fichier.
-- Si un fichier ne contient rien pour cette partie, dis-le en une ligne.
-- Si je ne t'ai pas joint un fichier, demande-le au lieu d'inventer.
+| Fichier | Rôle |
+|---|---|
+| `index.html` | Structure : canvas, titre, règle, CTA, footer |
+| `style.css` | Mise en page et styles |
+| `script.js` | Projets, shaders, scroll, animations |
 
-Réponds « Prêt » et attends mon mot-clé.
+## Lancer le site
+
+Ouvrir le dossier dans VS Code, puis clic droit sur `index.html` > **Open with Live Server**. Les images des projets nécessitent un serveur local. Lenis et les polices demandent une connexion internet.
+
+## Déroulé au scroll
+
+1. Écran « projets choisis »
+2. Cylindre des projets
+3. Panneau plein écran
+4. CTA
+5. Footer
+
+## Ajouter un projet
+
+Dans le tableau `PROJETS`, en haut de `script.js` :
+
+```js
+{
+  nom: "NOM",
+  tags: ["SITE", "LOGO"],
+  couleur: "#2a2118",
+  image: "images/nom.jpg", // format 4/3, ou "" pour un aplat
+  description: "Courte description.",
+},
+```
+
+## Réglages (`script.js`)
+
+| Constante | Effet |
+|---|---|
+| `VUE` | `"interieur"` ou `"exterieur"` |
+| `COURBURE_DEBUT`, `COURBURE_FIN` | Courbure du cylindre |
+| `SCROLL_PAR_CARTE` | Longueur de scroll par projet |
+| `INERTIE` | Retard de la scène sur le scroll |
+| `BEND`, `BEND_MAX` | Courbure liée à la vitesse |
+| `FIN` | Longueur de la séquence finale |
+| `TOUR_PANNEAU` | Rotation pour amener le panneau |
+| `COULEUR_PANNEAU` | Couleur du panneau (RVB de 0 à 1) |
+| `lerp` (Lenis) | Fluidité du défilement |
+
+## À remplacer avant la mise en ligne
+
+- L’adresse `contact@exemple.fr`
+- Les liens `#` (projets, Instagram, LinkedIn)
+- Les textes du CTA et du footer
+
+## Compatibilité
+
+Navigateur avec WebGL2. Si l’utilisateur réduit les animations, Lenis, le bend et l’inertie sont désactivés.
